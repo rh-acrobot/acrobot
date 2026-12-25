@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/openjdk-21@sha256:27234b342c21ff87d109e9a5c005e08f0ed553e7e0b8782c7604eed1b6553dee as builder
+FROM registry.access.redhat.com/ubi9/openjdk-21@sha256:21ed6ad5742eea72852bc09bd859d7ce6207c5f4b868919acd0f48fc922442fd as builder
 RUN mkdir /opt/app
 COPY gradle /opt/app/gradle
 COPY gradlew /opt/app/gradlew
@@ -8,7 +8,7 @@ WORKDIR /opt/app
 RUN ./gradlew test
 RUN ./gradlew install
 
-FROM registry.access.redhat.com/ubi9/openjdk-21@sha256:27234b342c21ff87d109e9a5c005e08f0ed553e7e0b8782c7604eed1b6553dee
+FROM registry.access.redhat.com/ubi9/openjdk-21@sha256:21ed6ad5742eea72852bc09bd859d7ce6207c5f4b868919acd0f48fc922442fd
 COPY --from=builder /opt/app/build/install/acrobot-slack /opt/app
 WORKDIR /opt/app
 CMD ["/opt/app/bin/acrobot-slack"]
